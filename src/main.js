@@ -3428,7 +3428,7 @@ if (!gotLock) {
         }
       } catch (e) { appLog(`resume check failed: ${e.message}`); }
       // 命中续做就不再并行发起新一轮查新版本；但不能用 return 跳出整个启动回调。
-      if (!resuming) setTimeout(() => {
+      if (!resuming && store.getSettings().autoCheckUpdate === true) setTimeout(() => {
         updater.check().then((info) => {
           updateInfo = info;
           send('update:state', info);

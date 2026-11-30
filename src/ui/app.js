@@ -1622,8 +1622,8 @@ function bindUpdate() {
     }
   });
 
-  // 打开设置时如果还没结果，就顺手查一次（放后台，不打扰）
-  runCheck(true).catch(() => {});
+  // Background check only when the user opted in (autoCheckUpdate). Manual checks are not affected.
+  api.getSettings().then((s) => { if (s && s.autoCheckUpdate === true) return runCheck(true); }).catch(() => {});
 }
 
 function bindSettings() {

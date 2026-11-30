@@ -3055,6 +3055,15 @@ const { AdbClient, friendlyInstallError, friendlyLaunchError } = require('../src
     assert(!/223\.5\.5\.5|119\.29\.29\.29/.test(emuJs), '不能再使用国内 DNS');
   });
 
+  await test('隐私默认值：启动时不自动查新版本（需用户开启 autoCheckUpdate）', () => {
+    const { DEFAULT_SETTINGS } = require('../src/core/store');
+    assert(DEFAULT_SETTINGS.autoCheckUpdate === false, 'autoCheckUpdate 默认必须为 false');
+    const mainJs = fs.readFileSync(path.join(__dirname, '..', 'src', 'main.js'), 'utf8');
+    const appJs = fs.readFileSync(path.join(__dirname, '..', 'src', 'ui', 'app.js'), 'utf8');
+    assert(/autoCheckUpdate === true/.test(mainJs), 'main.js 启动检查必须受 autoCheckUpdate 控制');
+    assert(/autoCheckUpdate === true/.test(appJs), 'app.js 启动检查必须受 autoCheckUpdate 控制');
+  });
+
   console.log(results.join('\n'));
   console.log(`\n结果：${passed} 通过，${failed} 失败\n`);
 
