@@ -3041,6 +3041,11 @@ const { AdbClient, friendlyInstallError, friendlyLaunchError } = require('../src
     assert(/fingerprint === lastTrayFingerprint/.test(tray), '指纹没变应跳过重建');
   });
 
+  await test('隐私默认值：自动镜像默认关闭', () => {
+    const { DEFAULT_SETTINGS } = require('../src/core/store');
+    assert(DEFAULT_SETTINGS.runtime.autoMirror === false, 'runtime.autoMirror 默认必须为 false');
+  });
+
   console.log(results.join('\n'));
   console.log(`\n结果：${passed} 通过，${failed} 失败\n`);
 
