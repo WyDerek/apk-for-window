@@ -1083,9 +1083,8 @@ class EmulatorEngine {
     }
     const ip = ips[0];
     const gw = /^10\.0\.2\./.test(ip) ? '10.0.2.2' : ip.replace(/\.\d+$/, '.1');
-    // No HTTP reachability probe here (it used to hit a China-only host). reachable stays null.
-    const reachable = null;
-    return { ok: true, reason: '', gateway: gw, ip, wifiConnected: connected, reachable };
+    // No HTTP reachability probe here (it used to hit a China-only host).
+    return { ok: true, reason: '', gateway: gw, ip, wifiConnected: connected, reachable: null };
   }
 
   /**
@@ -1122,7 +1121,6 @@ class EmulatorEngine {
     });
     // After connecting, clear the custom captive-portal URLs so Android uses its built-in check.
     const tune = async () => {
-      // Delete the custom URLs so Android uses its built-in check (no third-party endpoint).
       await sh('settings delete global captive_portal_http_url');
       await sh('settings delete global captive_portal_https_url');
       await sh('settings put global captive_portal_mode 0');

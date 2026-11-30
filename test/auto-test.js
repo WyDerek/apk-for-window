@@ -1075,7 +1075,7 @@ const { AdbClient, friendlyInstallError, friendlyLaunchError } = require('../src
     assert(/_chineseReady/.test(engJs), '中文初始化要幂等（每次开机只做一次）');
     assert(/chineseIme/.test(engJs), '要允许用户关掉');
 
-    // 联网验证端点：不能让 gstatic 把网络标成「!」
+    // Captive portal: delete the custom endpoints so Android uses its built-in check.
     assert(/settings delete global captive_portal_http_url/.test(adbJs), '要删除自定义联网验证端点，改用系统内置检测');
     assert(!/connect\.rom\.miui\.com/.test(adbJs), 'adb.js 不能再连接 connect.rom.miui.com');
 
@@ -1345,8 +1345,7 @@ const { AdbClient, friendlyInstallError, friendlyLaunchError } = require('../src
     assert(/async repairWifi/.test(emuJs), '需要有主动重连 Wi-Fi 的能力');
     assert(/WIFI_SETTINGS/.test(emuJs), '重连需要拉起 Wi-Fi 设置页');
     assert(/uiautomator dump/.test(emuJs), '重连要靠 uiautomator 找到热点再点');
-    // 连上之后还要把「联网验证」探针换成国内可达的端点，否则系统一直给网络打「!」，
-    // 部分应用据此判定离线、拒绝加载内容。
+    // After Wi-Fi connects, the custom captive-portal endpoints must also be deleted.
     assert(/settings delete global captive_portal_http_url/.test(emuJs), '需要删除自定义联网验证端点，改用系统内置检测');
     assert(!/connect\.rom\.miui\.com/.test(emuJs), 'emulator.js 不能再连接 connect.rom.miui.com');
     // 明令禁止用 connect-network 当主方案（权限不够，必然失败）。

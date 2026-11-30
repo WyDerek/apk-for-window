@@ -197,8 +197,8 @@ const DEFAULT_SETTINGS = {
     // 这两个是第三方服务，只是转发公开的 release 文件，不涉及账号信息。
     // Off by default: third-party proxies could serve modified (unsigned) update binaries.
     autoMirror: false,
-    // Gitee 的 releases 接口对公开仓库也要求 access_token（无 token 直接 404），
-    // 想用 Gitee 作为更新源就在这里填一个只读 token；留空则只用 GitHub + 镜像。
+    // Gitee needs an access_token even for public repos. Set a read-only token to use Gitee
+    // as an update source. Empty = GitHub only (plus mirrors only if autoMirror is on).
     giteeToken: '',
   },
   sharedDir: path.join(os.homedir(), 'ApkStartShared'),
