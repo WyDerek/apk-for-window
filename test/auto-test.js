@@ -3064,6 +3064,11 @@ const { AdbClient, friendlyInstallError, friendlyLaunchError } = require('../src
     assert(/autoCheckUpdate === true/.test(appJs), 'app.js 启动检查必须受 autoCheckUpdate 控制');
   });
 
+  await test('隐私默认值：更新源默认只走 GitHub，不查 Gitee', () => {
+    const { DEFAULT_SETTINGS } = require('../src/core/store');
+    assert(DEFAULT_SETTINGS.runtime.sourcePreference === 'github', 'runtime.sourcePreference 默认必须为 github');
+  });
+
   console.log(results.join('\n'));
   console.log(`\n结果：${passed} 通过，${failed} 失败\n`);
 

@@ -191,7 +191,8 @@ const DEFAULT_SETTINGS = {
     downloadConnections: 8,
     // 更新/下载的源选择。auto = 同时问 GitHub 与 Gitee、并对每个下载地址实测
     // 128KB 速度，谁快用谁；也可以强制只走某一边（企业网络只放行一个域名时有用）。
-    sourcePreference: 'auto',
+    // Default is github only: 'auto' would also query Gitee. Set to 'auto' to restore it.
+    sourcePreference: 'github',
     // 自动尝试公共 GitHub 加速镜像（ghfast / gh-proxy）。关掉后只用直连 + 自定义前缀。
     // 这两个是第三方服务，只是转发公开的 release 文件，不涉及账号信息。
     // Off by default: third-party proxies could serve modified (unsigned) update binaries.
