@@ -1083,21 +1083,8 @@ class EmulatorEngine {
     }
     const ip = ips[0];
     const gw = /^10\.0\.2\./.test(ip) ? '10.0.2.2' : ip.replace(/\.\d+$/, '.1');
-    // 有 IP 不等于能上网。实测拿到 10.0.2.16 但 DNS/路由被掐时，应用首页还是
-    // 「网络错误」，而上层却以为网络正常。这里补一次真实 HTTP 探测。
-    // 用 nc 直连 80 端口而不是 ping：QEMU 用户态 NAT 会拦 ICMP，ping 必然误报。
-    // 只在「等待网络就绪」那条路径（waitMs>0）上做，快速轮询跳过——否则每 3 秒
-    // 就要花 4 秒探测，反而把启动拖慢。结论放进 reachable，不改 ok：有 IP 就先
-    // 让应用起来，一次 DNS 抖动不该卡住整个启动。
-    let reachable = null;
-    if (waitMs > 0) {
-      const probe = await sh(
-        "echo -e 'GET /generate_204 HTTP/1.0\\r\\nHost: connect.rom.miui.com\\r\\n\\r\\n' "
-        + "| nc -w 4 connect.rom.miui.com 80 2>/dev/null | head -1",
-        7000,
-      );
-      reachable = /HTTP\/1\.[01]\s+204/.test(probe);
-    }
+    // No HTTP reachability probe here (it used to hit a China-only host). reachable stays null.
+    const reachable = null;
     return { ok: true, reason: '', gateway: gw, ip, wifiConnected: connected, reachable };
   }
 
@@ -1133,13 +1120,11 @@ class EmulatorEngine {
         });
       } catch (_) { resolve(''); }
     });
-    // 连上之后顺手把「联网验证」的探测地址换成国内可达的。
-    // 安卓默认拿 connectifitycheck.gstatic.com 判断「是否真能上网」，国内连不上它，
-    // 系统就一直给网络打「!」标记（已连接但无法访问互联网）。部分应用会因此
-    // 自我判定为离线、拒绝加载内容。换成一个返回 204 的国内端点即可。
+    // After connecting, clear the custom captive-portal URLs so Android uses its built-in check.
     const tune = async () => {
-      await sh('settings put global captive_portal_http_url http://connect.rom.miui.com/generate_204');
-      await sh('settings put global captive_portal_https_url https://connect.rom.miui.com/generate_204');
+      // Delete the custom URLs so Android uses its built-in check (no third-party endpoint).
+      await sh('settings delete global captive_portal_http_url');
+      await sh('settings delete global captive_portal_https_url');
       await sh('settings put global captive_portal_mode 0');
     };
     // 已经连上就别折腾了

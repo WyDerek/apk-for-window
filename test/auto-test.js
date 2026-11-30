@@ -1076,8 +1076,8 @@ const { AdbClient, friendlyInstallError, friendlyLaunchError } = require('../src
     assert(/chineseIme/.test(engJs), '要允许用户关掉');
 
     // 联网验证端点：不能让 gstatic 把网络标成「!」
-    assert(/captive_portal_http_url/.test(adbJs), '要设置国内联网验证端点');
-    assert(/connect\.rom\.miui\.com/.test(adbJs), '端点要国内可达');
+    assert(/settings delete global captive_portal_http_url/.test(adbJs), '要删除自定义联网验证端点，改用系统内置检测');
+    assert(!/connect\.rom\.miui\.com/.test(adbJs), 'adb.js 不能再连接 connect.rom.miui.com');
 
     // 设置页要有开关
     assert(/setLocale/.test(html) && /setChineseIme/.test(html), '设置页要暴露语言/输入法开关');
@@ -1347,7 +1347,8 @@ const { AdbClient, friendlyInstallError, friendlyLaunchError } = require('../src
     assert(/uiautomator dump/.test(emuJs), '重连要靠 uiautomator 找到热点再点');
     // 连上之后还要把「联网验证」探针换成国内可达的端点，否则系统一直给网络打「!」，
     // 部分应用据此判定离线、拒绝加载内容。
-    assert(/captive_portal_http_url/.test(emuJs), '需要把联网验证探针改成国内可达端点');
+    assert(/settings delete global captive_portal_http_url/.test(emuJs), '需要删除自定义联网验证端点，改用系统内置检测');
+    assert(!/connect\.rom\.miui\.com/.test(emuJs), 'emulator.js 不能再连接 connect.rom.miui.com');
     // 明令禁止用 connect-network 当主方案（权限不够，必然失败）。
     // 只看真正的代码行——注释里提到它是在解释为什么不用。
     const emuCode = emuJs.split('\n')
@@ -3062,6 +3063,20 @@ const { AdbClient, friendlyInstallError, friendlyLaunchError } = require('../src
     const appJs = fs.readFileSync(path.join(__dirname, '..', 'src', 'ui', 'app.js'), 'utf8');
     assert(/autoCheckUpdate === true/.test(mainJs), 'main.js 启动检查必须受 autoCheckUpdate 控制');
     assert(/autoCheckUpdate === true/.test(appJs), 'app.js 启动检查必须受 autoCheckUpdate 控制');
+  });
+
+  await test('隐私默认值：src 中不再出现国内服务端点（Xiaomi / 阿里 / 腾讯 DNS）', () => {
+    const { execFileSync } = require('child_process');
+    const pattern = 'miui|223\\.5\\.5\\.5|119\\.29';
+    const srcDir = path.join(__dirname, '..', 'src');
+    let hits = '';
+    try {
+      hits = execFileSync('grep', ['-rnE', pattern, srcDir,
+        '--exclude-dir=locales', '--exclude-dir=i18n'], { encoding: 'utf8' });
+    } catch (e) {
+      if (e.status !== 1) throw e; // exit 1 = no match
+    }
+    assert(hits === '', `src 中不应有国内端点：\n${hits}`);
   });
 
   await test('隐私默认值：更新源默认只走 GitHub，不查 Gitee', () => {

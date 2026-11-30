@@ -910,13 +910,10 @@ class AdbClient {
       // 盖住应用内容、按键挤在左下角（用户反馈的「按键错位」）。
       // 见 disableLauncherTaskbar()：这里每次启动都补一刀，幂等且只多一次往返。
       'settings put global enable_taskbar 0',
-      // 联网验证：安卓默认拿 connectivitycheck.gstatic.com 判断「是否真能上网」，
-      // 国内连不上它，系统就一直给网络打「!」标记（已连接但无法访问互联网），
-      // 部分应用据此自我判定离线、拒绝加载内容。换成国内返回 204 的端点。
-      // 每次启动都写一次（幂等、单条 shell 里，几乎零成本），这样即使从旧快照
-      // 恢复、或用户手动改过系统设置，也能自动纠正回来。
-      'settings put global captive_portal_http_url http://connect.rom.miui.com/generate_204',
-      'settings put global captive_portal_https_url https://connect.rom.miui.com/generate_204',
+      // Connectivity check: delete the custom captive-portal URLs so Android uses its built-in check.
+      // No third-party endpoint is contacted. Runs at every boot, which also clears values stored by earlier builds.
+      'settings delete global captive_portal_http_url',
+      'settings delete global captive_portal_https_url',
       'settings put global captive_portal_mode 0',
       // 注意：这里不要再写 wm user-rotation / accelerometer_rotation。
       // 方向由 setOrientation / resetDisplayOverrides 按当前横竖屏状态统一定，
