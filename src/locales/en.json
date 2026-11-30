@@ -516,7 +516,7 @@
   "m0580": "Expansion preserves installed apps and saved games. The next app launch takes a little longer.",
   "m0581": "Reading data partition…",
   "m0582": "Network acceleration (recommended)",
-  "m0583": "Use public DNS servers in China (Alibaba / Tencent) for Android. Host DNS may be slow with VPNs or corporate networks. Disable this if internal domains stop working.",
+  "m0583": "Use public DNS servers (Cloudflare / Google) for Android. Host DNS may be slow with VPNs or corporate networks. Disable this if internal domains stop working.",
   "m0584": "Android audio",
   "m0585": "Play app notifications and video audio. Disable only if you need no sound and want to reduce CPU use.",
   "m0586": "Keep Quick Boot snapshot (recommended)",
