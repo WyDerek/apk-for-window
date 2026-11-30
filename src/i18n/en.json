@@ -227,7 +227,7 @@
   "高级参数（一般无需修改）": "Advanced parameters (usually no changes needed)",
   "高清 · 1080 × 1920": "HD · 1080 × 1920",
   "格式化": "Format",
-  "给安卓指定国内公共 DNS（阿里 / 腾讯）。安卓默认走主机的 DNS，主机挂着 VPN 或走公司网时解析会拖到几百毫秒，视频类应用首屏发慢。内网域名访问异常时可关掉。": "Use domestic public DNS (Alibaba/Tencent) inside Android. By default Android uses the host's DNS, which can add hundreds of milliseconds when the host is on a VPN or corporate network, slowing the first screen of video apps. Turn off if internal domains fail.",
+  "给安卓指定公共 DNS（Cloudflare / Google）。安卓默认走主机的 DNS，主机挂着 VPN 或走公司网时解析会拖到几百毫秒，视频类应用首屏发慢。内网域名访问异常时可关掉。": "Use public DNS (Cloudflare / Google) inside Android. By default Android uses the host's DNS, which can add hundreds of milliseconds when the host is on a VPN or corporate network, slowing the first screen of video apps. Turn off if internal domains fail.",
   "跟随系统": "Follow system",
   "跟随系统（自动）": "Follow system (auto)",
   "跟随应用": "Follow app",

@@ -3408,8 +3408,8 @@ if (!gotLock) {
       }).catch(() => {});
     }, 20000).unref?.();
 
-    // 启动 8 秒后静默查一次新版本（打包后才有意义）。发现新版本只提示，
-    // 绝不自动下载 —— 更新是用户点「立即更新」才做的事。
+    // Only when autoCheckUpdate is on (off by default): check for a new version 8 s after start
+    // (packaged builds only). A new version is only shown; the user must click to update.
     // 商店（MSIX）版跳过：安装目录是只读的 WindowsApps，自更新既写不进去也不
     // 合规，更新统一由 Microsoft Store 负责。
     if (app.isPackaged && !store.STORE_BUILD) {
@@ -3428,7 +3428,7 @@ if (!gotLock) {
         }
       } catch (e) { appLog(`resume check failed: ${e.message}`); }
       // 命中续做就不再并行发起新一轮查新版本；但不能用 return 跳出整个启动回调。
-      if (!resuming) setTimeout(() => {
+      if (!resuming && store.getSettings().autoCheckUpdate === true) setTimeout(() => {
         updater.check().then((info) => {
           updateInfo = info;
           send('update:state', info);

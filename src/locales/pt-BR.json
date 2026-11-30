@@ -516,7 +516,7 @@
   "m0580": "A expansão preserva os apps instalados e jogos salvos. A próxima abertura de um app leva um pouco mais de tempo.",
   "m0581": "Lendo a partição de dados…",
   "m0582": "Aceleração de rede (recomendado)",
-  "m0583": "Usar servidores DNS públicos na China (Alibaba / Tencent) para o Android. O DNS do computador pode ser lento com VPNs ou redes corporativas. Desative se os domínios internos deixarem de funcionar.",
+  "m0583": "Usar servidores DNS públicos (Cloudflare / Google) para o Android. O DNS do computador pode ser lento com VPNs ou redes corporativas. Desative se os domínios internos deixarem de funcionar.",
   "m0584": "Áudio do Android",
   "m0585": "Reproduzir sons de notificações e vídeos dos apps. Desative apenas se não precisar de áudio e quiser reduzir o uso de CPU.",
   "m0586": "Manter snapshot de inicialização rápida (recomendado)",

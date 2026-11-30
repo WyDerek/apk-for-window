@@ -1088,7 +1088,7 @@ function fillSettings(s) {
   const mg = eng.magisk || {};
   if ($('setMagiskEnabled')) $('setMagiskEnabled').checked = !!mg.enabled;
   if ($('setMagiskRamdisk')) $('setMagiskRamdisk').value = mg.ramdiskPath || '';
-  if ($('setFastDns')) $('setFastDns').checked = eng.fastDns !== false;
+  if ($('setFastDns')) $('setFastDns').checked = eng.fastDns === true;
   if ($('setLocale')) $('setLocale').value = eng.locale || 'zh-CN';
   if ($('setChineseIme')) $('setChineseIme').checked = eng.chineseIme !== false;
   if ($('setKeepSnapshot')) $('setKeepSnapshot').checked = eng.keepSnapshot !== false;
@@ -1622,8 +1622,8 @@ function bindUpdate() {
     }
   });
 
-  // 打开设置时如果还没结果，就顺手查一次（放后台，不打扰）
-  runCheck(true).catch(() => {});
+  // Background check only when the user opted in (autoCheckUpdate). Manual checks are not affected.
+  api.getSettings().then((s) => { if (s && s.autoCheckUpdate === true) return runCheck(true); }).catch(() => {});
 }
 
 function bindSettings() {

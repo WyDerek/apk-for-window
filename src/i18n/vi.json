@@ -463,7 +463,7 @@
  "组件已就绪，正在自动开机…": "Thành phần đã sẵn sàng, đang tự khởi động…",
  "组件齐全 · 待开机（打开应用时自动拉起）": "Đủ thành phần · chờ khởi động (tự khởi động khi mở ứng dụng)",
  "组件齐全，双击任意 APK 或桌面图标即会自动开机": "Đủ thành phần, nhấp đúp bất kỳ APK hoặc biểu tượng desktop nào để tự khởi động",
- "给安卓指定国内公共 DNS（阿里 / 腾讯）。安卓默认走主机的 DNS，主机挂着 VPN 或走公司网时解析会拖到几百毫秒，视频类应用首屏发慢。内网域名访问异常时可关掉。": "Chỉ định DNS công cộng Trung Quốc (Alibaba / Tencent) cho Android. Mặc định Android dùng DNS của máy chủ; khi máy dùng VPN hoặc mạng công ty, phân giải có thể mất hàng trăm mili giây khiến màn hình đầu của ứng dụng video tải chậm. Hãy tắt nếu truy cập tên miền nội bộ bị lỗi.",
+ "给安卓指定公共 DNS（Cloudflare / Google）。安卓默认走主机的 DNS，主机挂着 VPN 或走公司网时解析会拖到几百毫秒，视频类应用首屏发慢。内网域名访问异常时可关掉。": "Chỉ định DNS công cộng (Cloudflare / Google) cho Android. Mặc định Android dùng DNS của máy chủ; khi máy dùng VPN hoặc mạng công ty, phân giải có thể mất hàng trăm mili giây khiến màn hình đầu của ứng dụng video tải chậm. Hãy tắt nếu truy cập tên miền nội bộ bị lỗi.",
  "统计不可用": "Không thống kê được",
  "继续": "Tiếp tục",
  "缺少 Android 14 通用系统镜像 —— 设置 → 运行时里下载（约 1.5GB，只下一次）": "Thiếu system image Android 14 — tải trong Cài đặt → Runtime (khoảng 1.5 GB, chỉ tải một lần)",

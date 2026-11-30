@@ -122,9 +122,10 @@ const DEFAULT_SETTINGS = {
     magisk: { enabled: false, ramdiskPath: '' },
     // 渲染分辨率：越低越流畅、越省电；auto = 按加速状态选 720x1280 / 540x960
     renderSize: 'auto',
-    // 网络加速：给模拟器指定国内公共 DNS。安卓默认的 10.0.2.3 要走主机 DNS，
+    // 网络加速：给模拟器指定公共 DNS（1.1.1.1,8.8.8.8）。安卓默认的 10.0.2.3 要走主机 DNS，
     // VPN / 公司网 / 某些运营商下解析会拖到几百毫秒，视频类应用首屏会明显发卡。
-    fastDns: true,
+    // Off by default: otherwise guest DNS queries go to a third-party resolver.
+    fastDns: false,
     // 系统语言：开机时由 emulator -prop 注入（guest 里 setprop 会被 SELinux 拒绝）。
     // 默认简体中文。设成 en-US 或 off 就回到镜像原生英文。
     locale: 'zh-CN',
@@ -190,12 +191,14 @@ const DEFAULT_SETTINGS = {
     downloadConnections: 8,
     // 更新/下载的源选择。auto = 同时问 GitHub 与 Gitee、并对每个下载地址实测
     // 128KB 速度，谁快用谁；也可以强制只走某一边（企业网络只放行一个域名时有用）。
-    sourcePreference: 'auto',
+    // Default is github only: 'auto' would also query Gitee. Set to 'auto' to restore it.
+    sourcePreference: 'github',
     // 自动尝试公共 GitHub 加速镜像（ghfast / gh-proxy）。关掉后只用直连 + 自定义前缀。
     // 这两个是第三方服务，只是转发公开的 release 文件，不涉及账号信息。
-    autoMirror: true,
-    // Gitee 的 releases 接口对公开仓库也要求 access_token（无 token 直接 404），
-    // 想用 Gitee 作为更新源就在这里填一个只读 token；留空则只用 GitHub + 镜像。
+    // Off by default: third-party proxies could serve modified (unsigned) update binaries.
+    autoMirror: false,
+    // Gitee needs an access_token even for public repos. Set a read-only token to use Gitee
+    // as an update source. Empty = GitHub only (plus mirrors only if autoMirror is on).
     giteeToken: '',
   },
   sharedDir: path.join(os.homedir(), 'ApkStartShared'),
@@ -209,6 +212,8 @@ const DEFAULT_SETTINGS = {
   notifyOnInstall: true,
   autoStart: true,           // 开机自启，默认开启，用户无需设置
   autoDeploy: true,          // 首次运行自动完成全部部署，不再分 1~5 步
+  // Off by default: no automatic check against upstream releases at startup. Manual checks still work.
+  autoCheckUpdate: false,
   // 启动欢迎卡：lastDate 记录上次自动弹出的日期（手动打开时一天最多一次），
   // disabled = 用户勾了「不再自动弹出」。
   welcome: { lastDate: '', disabled: false },
