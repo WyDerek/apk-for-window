@@ -3046,6 +3046,15 @@ const { AdbClient, friendlyInstallError, friendlyLaunchError } = require('../src
     assert(DEFAULT_SETTINGS.runtime.autoMirror === false, 'runtime.autoMirror 默认必须为 false');
   });
 
+  await test('隐私默认值：fastDns 默认关闭，开启时只用 Cloudflare/Google', () => {
+    const { DEFAULT_SETTINGS } = require('../src/core/store');
+    assert(DEFAULT_SETTINGS.engine.fastDns === false, 'engine.fastDns 默认必须为 false');
+    const emuJs = fs.readFileSync(path.join(__dirname, '..', 'src', 'core', 'emulator.js'), 'utf8');
+    assert(/fastDns === true/.test(emuJs), 'emulator.js 必须只在 fastDns === true 时加 -dns-server');
+    assert(/1\.1\.1\.1,8\.8\.8\.8/.test(emuJs), 'DNS 应为 1.1.1.1,8.8.8.8');
+    assert(!/223\.5\.5\.5|119\.29\.29\.29/.test(emuJs), '不能再使用国内 DNS');
+  });
+
   console.log(results.join('\n'));
   console.log(`\n结果：${passed} 通过，${failed} 失败\n`);
 
