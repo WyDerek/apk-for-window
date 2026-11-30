@@ -148,6 +148,37 @@
 **只在新问题出现时提醒一次**（老问题不重复打扰，恢复了只静默记账）。
 默认每 10 分钟一次，可在同一页关掉或改间隔。
 
+## Privacy defaults in this fork
+
+This fork changes some default settings of upstream ApkStart. With the defaults, the app sends no data and no DNS queries to servers in China. It also does not check for updates when it starts.
+
+| Setting key | Upstream default | This fork | Result |
+|---|---|---|---|
+| `runtime.autoMirror` | `true` | `false` | Downloads go directly to GitHub. The app does not use the third-party proxies `ghfast.top` and `gh-proxy.com`. |
+| `engine.fastDns` | `true` | `false` | Android uses the DNS servers of your PC. When you turn it on, Android uses Cloudflare and Google DNS (`1.1.1.1`, `8.8.8.8`), not Alibaba and Tencent DNS. |
+| `autoCheckUpdate` (new) | none (always checks) | `false` | The app does not check for a new version at startup. |
+| `runtime.sourcePreference` | `auto` | `github` | The app does not ask Gitee for releases. |
+
+**Android connectivity check.** Upstream sets the Android connectivity check to `connect.rom.miui.com` (Xiaomi). It also sends a test request to that host. This fork deletes the Xiaomi setting and stops the test request. Android then uses its built-in check, which contacts Google (`connectivitycheck.gstatic.com`). No setting controls this.
+
+To use an upstream behavior again:
+
+- `runtime.autoMirror`: Settings → **自动尝试公共加速镜像** (Try public download mirrors automatically).
+- `engine.fastDns`: Settings → **网络加速** (Network acceleration).
+- `runtime.sourcePreference`: Settings → **更新与下载源** (Update and download source).
+- `autoCheckUpdate`: Settings has no switch for it. Add `"autoCheckUpdate": true` to `settings.json`.
+
+**Existing settings.** The new defaults apply only to a new install. If you used ApkStart before, your `settings.json` keeps the old values. To get the new defaults, do one of these:
+
+- Rename or delete `%APPDATA%\apkstart\settings.json`. If you moved the app data folder, the file is in that folder.
+- In Settings, turn off the two switches above. Set **更新与下载源** to **只用 GitHub** (GitHub only).
+
+**Updates.** The update source is still upstream (`RoutineMiku/apkstart`).
+
+- **Check update** contacts GitHub.
+- **Update** installs the upstream build. The changes of this fork are then lost.
+- The updater does not check a signature. It checks only a SHA-256 hash, and that hash comes from the same server as the file.
+
 ## 从源码构建
 
 ```powershell
